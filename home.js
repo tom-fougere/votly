@@ -1,5 +1,24 @@
 const titleField=document.getElementById('surveyTitle');
-function readDraft(){try{return JSON.parse(PulsioStorage.get('pulsioDraft','pulseDraft')||'null')}catch{return null}}
-const draft=readDraft();if(draft?.title)titleField.value=draft.title;
-document.getElementById('startForm').addEventListener('submit',event=>{event.preventDefault();PulsioStorage.set('pulsioDraft',JSON.stringify({title:titleField.value.trim(),questions:[],askName:false,advanceMode:'manual',delaySeconds:30}));location.href='questions.html'});
-const list=document.getElementById('surveyList');const saved=readDraft();if(saved?.title){list.innerHTML=`<a class="survey-item draft-link" href="questions.html"><span class="survey-emoji yellow">✳</span><span class="survey-name"><strong></strong><small>Brouillon · ${saved.questions?.length||0} question(s)</small></span><span class="row-more">→</span></a>`;list.querySelector('strong').textContent=saved.title}
+let homeToastTimer;
+function showHomeError(message){const toast=document.getElementById('homeToast');document.getElementById('homeToastText').textContent=message;toast.classList.add('show');clearTimeout(homeToastTimer);homeToastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+document.getElementById('startForm').addEventListener('submit',event=>{event.preventDefault();const title=titleField.value.trim();if(!title){showHomeError('Saisissez un nom pour créer votre sondage.');titleField.focus();return}const survey={id:PulsioSurveys.makeId(),title,questions:[],askName:false,advanceMode:'manual',delaySeconds:30,results:[]};PulsioStorage.set('pulsioDraft',JSON.stringify(survey));location.href=`questions.html?survey=${encodeURIComponent(survey.id)}`});
+const list=document.getElementById('surveyList');
+function render(){
+  const surveys=PulsioSurveys.all();list.innerHTML='';
+  if(!surveys.length){list.innerHTML='<div class="empty-state">Vos sondages apparaîtront ici.</div>';return}
+  for(const [index,survey] of surveys.entries()){
+    const item=document.createElement('article');item.className='survey-item';
+    const icon=document.createElement('span');icon.className=`survey-dot survey-dot-${index%8}`;icon.textContent=String(index+1);icon.setAttribute('aria-hidden','true');
+    const name=document.createElement('span');name.className='survey-name';
+    const title=document.createElement('strong');title.textContent=survey.title;
+    const questionCount=survey.questions?.length||0;const sessionCount=Array.isArray(survey.results)?survey.results.length:0;
+    const small=document.createElement('small');small.textContent=`${questionCount} question${questionCount===1?'':'s'} · ${sessionCount} session${sessionCount===1?' terminée':'s terminées'}`;name.append(title,small);
+    const edit=document.createElement('a');edit.className='primary-button survey-open-button';edit.href=`questions.html?survey=${encodeURIComponent(survey.id)}`;edit.textContent='Ouvrir';
+    const actions=document.createElement('div');actions.className='survey-item-actions';actions.append(edit);
+    const remove=document.createElement('button');remove.type='button';remove.className='survey-delete-button';remove.setAttribute('aria-label',`Supprimer le sondage ${survey.title}`);remove.title='Supprimer le sondage';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>';
+    remove.addEventListener('click',()=>{if(confirm(`Supprimer le sondage « ${survey.title} » et ses résultats enregistrés ?`)){PulsioSurveys.remove(survey.id);render()}});
+    actions.append(remove);item.append(icon,name,actions);list.append(item);
+  }
+}
+render();
+document.getElementById('importSurvey').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const value=JSON.parse(await file.text());const survey=value.survey||value;if(typeof survey.title!=='string'||!Array.isArray(survey.questions)||!survey.questions.length||!survey.questions.every(q=>typeof q.text==='string'&&['unique','multiple','slider','number'].includes(q.type)))throw new Error('Le fichier ne contient pas un sondage valide.');survey.id=PulsioSurveys.makeId();survey.results=Array.isArray(survey.results)?survey.results:[];PulsioSurveys.save(survey);render()}catch(error){alert(error.message||'Impossible de lire ce fichier.')}finally{event.target.value=''}});
