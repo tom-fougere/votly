@@ -3,3 +3,6 @@ sessions.json
 .pnpm-store/
 server.log
 server-error.log
+.env
+npm-debug.log*
+pnpm-debug.log*

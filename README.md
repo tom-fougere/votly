@@ -21,3 +21,23 @@ Les navigateurs gardent aussi un identifiant anonyme local pour éviter un secon
 
 Le serveur est sans comptes ni authentification. Toute personne ayant le code de session peut participer. Hébergez-le sur un réseau de confiance et ne partagez le code qu’avec les participants.
 
+## Structure du projet
+
+```text
+public/
+  index.html
+  sondage.html
+  participant.html
+  presentation.html
+  assets/
+    css/          styles partagés et styles des pages
+    js/           stockage partagé et scripts par page
+server/
+  app.js             configuration HTTP et serveur WebSocket
+  routes.js          routes de l’API et règles d’avancement
+  session-state.js   formats d’état et diffusion WebSocket
+server.js             point d’entrée npm
+```
+
+Les pages publiques sont servies depuis `public/`. Le fichier `sessions.json` est créé à la racine au lancement et peut être déplacé en définissant `VOTLY_DATA_FILE`.
+
