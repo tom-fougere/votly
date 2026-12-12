@@ -17,6 +17,8 @@ Pour des participants hors de ce réseau, le serveur doit être hébergé sur un
 
 L’application n’utilise pas de base de données. Le serveur écrit les sessions en direct et les votes dans `sessions.json`, puis les recharge après redémarrage. Les sondages préparés et leurs résultats terminés sont conservés localement dans le navigateur. Depuis l’accueil, utilisez « Exporter le sondage » pour télécharger un fichier JSON complet, puis « Importer un sondage » pour le réutiliser sur une autre session ou un autre appareil. Ce fichier contient les questions, réglages et résultats précédents. Exportez-le à nouveau après chaque nouvelle exécution pour y inclure le dernier résultat.
 
+Pour que `sessions.json` ne grossisse pas indéfiniment, le serveur supprime automatiquement les sessions sans activité (création, vote, changement de question, fin) depuis 48 heures. Le nettoyage tourne au démarrage puis toutes les heures. Les résultats d’une session terminée sont déjà copiés dans le navigateur de l’animateur à la fin du sondage, donc ce nettoyage ne les efface pas. Le délai se règle avec la variable `VOTLY_SESSION_TTL_HOURS` (par exemple `VOTLY_SESSION_TTL_HOURS=168` pour une semaine). `VOTLY_SESSION_TTL_HOURS=0` désactive le nettoyage.
+
 Les navigateurs gardent aussi un identifiant anonyme local pour éviter un second vote depuis le même navigateur et appareil. Effacer les données du navigateur ou utiliser un autre navigateur/appareil crée une nouvelle identité.
 
 Le serveur est sans comptes ni authentification. Toute personne ayant le code de session peut participer. Hébergez-le sur un réseau de confiance et ne partagez le code qu’avec les participants.
@@ -36,6 +38,7 @@ server/
   app.js             configuration HTTP et serveur WebSocket
   routes.js          routes de l’API et règles d’avancement
   session-state.js   formats d’état et diffusion WebSocket
+  session-cleanup.js suppression automatique des sessions inactives
 server.js             point d’entrée npm
 ```
 

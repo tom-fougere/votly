@@ -6,6 +6,7 @@ const express = require('express');
 const { WebSocketServer } = require('ws');
 const createSessionState = require('./session-state');
 const registerRoutes = require('./routes');
+const { createSessionCleanup } = require('./session-cleanup');
 
 const app = express();
 const server = http.createServer(app);
@@ -57,6 +58,8 @@ try {
     scheduleTimedQuestion(row, true);
   }
 } catch {}
+
+createSessionCleanup({ sessions, wss, saveSessions }).startCleanup();
 
 wss.on('connection', (socket, request) => {
   const url = new URL(request.url, 'http://localhost');

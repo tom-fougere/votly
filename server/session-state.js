@@ -42,6 +42,8 @@ function createSessionState({ sessions, wss }) {
   }
 
   function emitState(session) {
+    // Chaque changement d'état passe par ici : sert de repère pour le nettoyage des sessions inactives.
+    session.lastActivityAt = Date.now();
     const hostState = publicState(session);
     const voterState = participantState(session);
 
