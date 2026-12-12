@@ -1,6 +1,6 @@
 const draftKey='votlyDraft';
 const toastEl=document.getElementById('toast');
-const editorChoiceColors=['#D97873','#6E9FCE','#78A879','#A58BC8','#59AFA6','#D79270','#7E91C4','#C67591'];
+const editorChoiceColors=VotlyTheme.choiceColors;
 let toastTimer;
 let sessionId='';
 const surveyId=new URLSearchParams(location.search).get('survey');
