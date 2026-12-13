@@ -11,22 +11,6 @@
     graph2d: 'Graphique 2D'
   };
 
-  function scaleInfo(question) {
-    const style = question.type === 'stars' || question.scaleStyle === 'stars'
-      ? 'stars'
-      : question.scaleStyle === 'likert5' ? 'likert5' : 'likert';
-    const max = Number(question.scaleMax) || (style === 'likert' && question.type === 'scale' ? 6 : 5);
-    return { style, max };
-  }
-
-  function scaleLabels(style, max) {
-    if (style === 'stars') return [];
-    if (style === 'likert5') return ['Pas satisfait', 'Plutôt pas satisfait', 'Ni satisfait ni insatisfait', 'Plutôt satisfait', 'Très satisfait'];
-    if (max === 6) return ['Pas du tout satisfait', 'Peu satisfait', 'Plutôt insatisfait', 'Plutôt satisfait', 'Satisfait', 'Totalement satisfait'];
-    if (max === 5) return ['Pas satisfait', 'Peu satisfait', 'Moyennement satisfait', 'Satisfait', 'Totalement satisfait'];
-    return ['Pas satisfait', 'Plutôt pas satisfait', 'Plutôt satisfait', 'Totalement satisfait'];
-  }
-
   function typeLabel(question) {
     if (question.type === 'scale' && question.scaleStyle === 'stars') return typeLabels.stars;
     return typeLabels[question.type] || question.type || '';
@@ -50,9 +34,11 @@
       case 'likert':
       case 'stars': {
         const value = Number(answer);
-        const { style, max } = scaleInfo(question);
+        // Mêmes libellés que les vues votant et présentateur (theme.js).
+        const style = VotlyTheme.scaleStyle(question);
+        const max = VotlyTheme.scaleMax(question);
         if (style === 'stars') return [`${value} étoile${value > 1 ? 's' : ''} sur ${max}`, value];
-        const label = scaleLabels(style, max)[value - 1];
+        const label = VotlyTheme.labelsFor(style, max)[value - 1];
         return [label ? `${value}/${max} – ${label}` : `${value}/${max}`, value];
       }
       case 'graph2d': {
