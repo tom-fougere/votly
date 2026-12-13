@@ -469,3 +469,4 @@ body:has(.participant-page){--page-max:560px;--page-pad:14px}
 .page-wrap.survey-page strong{font-size:14px}
 .page-wrap.survey-page .add-question,.page-wrap.survey-page .add-choice,.page-wrap.survey-page .cancel-button,.page-wrap.survey-page .survey-export-button{font-size:14px}
 .page-wrap.survey-page .choice-bullet{font-size:11px}
+.survey-heading{display:flex;align-items:baseline;gap:8px;min-width:0}.survey-heading strong{min-width:0}.survey-last-vote{flex:0 0 auto;font-size:11px;color:#929893;white-space:nowrap}@media(max-width:600px){.survey-heading{flex-wrap:wrap;gap:2px 8px}.survey-last-vote{font-size:10px}}
