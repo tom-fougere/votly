@@ -255,9 +255,9 @@
 .welcome-dots i:nth-child(2){background:var(--accent-blue)}
 .welcome-dots i:nth-child(3){background:var(--accent-green)}
 .start-card{padding:23px 24px;border-radius:15px;box-shadow:0 10px 32px #35281b0b}
-.start-icon{background:#edf3f8}
+/* Carte « Créer un sondage » : le logo seul, identique à celui de l'en-tête, sans pastille de fond. */
+.start-icon{align-self:center;width:auto;height:auto;flex-basis:auto;border-radius:0;background:none}
 .start-icon .brand-mark{margin:0}
-.start-icon .brand-mark i:nth-child(2){border-color:#6d7172}
 .start-copy h2{font-size:17px}
 .start-copy p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
 .start-form{min-width:min(460px,58%)}
