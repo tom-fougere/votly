@@ -467,7 +467,7 @@ body:has(.participant-page){--page-max:560px;--page-pad:14px}
 .stage-controls .primary-button,.stage-controls .survey-export-button,.results-toolbar .primary-button{min-height:48px;padding:13px 22px;border-radius:12px;font-size:16px}
 
 /* Page de préparation : textes lisibles (plus de 10–12 px) */
-.page-wrap.survey-page input:not([type=checkbox]):not([type=radio]),.page-wrap.survey-page select,.page-wrap.survey-page textarea{font-size:14px}
+.page-wrap.survey-page input:not([type=checkbox]):not([type=radio]):not(.page-title-input),.page-wrap.survey-page select,.page-wrap.survey-page textarea{font-size:14px}
 .page-wrap.survey-page label,.page-wrap.survey-page .choices-title,.page-wrap.survey-page .type-hint,.page-wrap.survey-page .scale-options-description,.page-wrap.survey-page small,.page-wrap.survey-page .question-number{font-size:13px}
 .page-wrap.survey-page strong{font-size:14px}
 .page-wrap.survey-page .add-question,.page-wrap.survey-page .add-choice,.page-wrap.survey-page .cancel-button,.page-wrap.survey-page .survey-export-button{font-size:14px}
