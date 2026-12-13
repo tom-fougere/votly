@@ -443,7 +443,7 @@
 /* Moyenne : même taille quel que soit le type de question (curseur, satisfaction, étoiles) */
 .stage-results .average-result,.stage-results .scale-average-result:not(.star-average-result){display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:4px 0 18px;color:#788276;font-size:15px}
 .stage-results .average-result strong,.stage-results .scale-average-result:not(.star-average-result) strong,.stage-results .star-average-result strong{font:800 var(--text-average)/1 var(--display);letter-spacing:-1px;white-space:nowrap}
-.stage-results .scale-average-result:not(.star-average-result) strong{color:var(--accent-blue)}
+.stage-results .scale-average-result:not(.star-average-result) strong{color:var(--average-color,var(--accent-blue))}
 .stage-results .star-average-result{flex-direction:row;align-items:center}
 .stage-results .star-average-result .average-star-rating i{font-size:var(--text-average)}
 .average-caption{color:var(--ink);font-size:var(--text-result);font-weight:600}
