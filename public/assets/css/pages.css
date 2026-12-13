@@ -344,3 +344,4 @@
 .scale-average-result:not(.star-average-result){font-size:14px;gap:10px}.scale-average-result:not(.star-average-result) strong{font-size:14px;letter-spacing:0}
 .scatter-chart{width:calc(100% - 40px);height:auto;aspect-ratio:1/1;box-sizing:border-box}
 .histogram-bars{position:relative}.histogram-mean-line{position:absolute;z-index:4;top:0;bottom:0;border-left:2px dashed #171717;pointer-events:none}
+.ranking-tile{-webkit-touch-callout:none;-webkit-user-select:none}.ranking-tile.is-dragging{position:relative;z-index:2;transform:scale(1.02);opacity:1;box-shadow:0 10px 24px #1c271330}.ranking-tiles.is-sorting{cursor:grabbing}
