@@ -380,7 +380,6 @@
    Vue votant pensée d'abord pour le téléphone
    ========================================================================== */
 .participant-page{max-width:560px;padding:22px 14px calc(32px + env(safe-area-inset-bottom))}
-.participant-page>.eyebrow{margin-left:4px}
 .participant-card{margin-top:10px;padding:22px 18px;border-radius:18px}
 .participant-card h1{margin:0 0 14px;color:var(--muted);font:600 15px/1.35 var(--font);letter-spacing:0}
 .participant-progress{margin-bottom:8px;font-size:11px;letter-spacing:1.2px}
@@ -453,3 +452,20 @@
 
 /* Page de préparation du sondage : même largeur que l'accueil */
 .page-wrap.survey-page{max-width:900px}
+
+/* En-tête aligné sur le contenu de chaque page (logo au même bord gauche que le texte) */
+body{--page-max:900px;--page-pad:24px}
+body:has(.presentation-page){--page-max:1120px}
+body:has(.participant-page){--page-max:560px;--page-pad:14px}
+@media(max-width:600px){body{--page-pad:18px}body:has(.participant-page){--page-pad:14px}}
+.topbar{padding-left:max(calc((100% - var(--page-max))/2 + var(--page-pad)),var(--page-pad));padding-right:max(calc((100% - var(--page-max))/2 + var(--page-pad)),var(--page-pad))}
+
+/* Boutons de l'écran de présentation à la même taille que ceux du votant */
+.stage-controls .primary-button,.stage-controls .survey-export-button,.results-toolbar .primary-button{min-height:48px;padding:13px 22px;border-radius:12px;font-size:16px}
+
+/* Page de préparation : textes lisibles (plus de 10–12 px) */
+.page-wrap.survey-page input:not([type=checkbox]):not([type=radio]),.page-wrap.survey-page select,.page-wrap.survey-page textarea{font-size:14px}
+.page-wrap.survey-page label,.page-wrap.survey-page .choices-title,.page-wrap.survey-page .type-hint,.page-wrap.survey-page .scale-options-description,.page-wrap.survey-page small,.page-wrap.survey-page .question-number{font-size:13px}
+.page-wrap.survey-page strong{font-size:14px}
+.page-wrap.survey-page .add-question,.page-wrap.survey-page .add-choice,.page-wrap.survey-page .cancel-button,.page-wrap.survey-page .survey-export-button{font-size:14px}
+.page-wrap.survey-page .choice-bullet{font-size:11px}
