@@ -344,3 +344,5 @@
 .scale-average-result:not(.star-average-result){font-size:14px;gap:10px}.scale-average-result:not(.star-average-result) strong{font-size:14px;letter-spacing:0}
 .scatter-chart{width:calc(100% - 40px);height:auto;aspect-ratio:1/1;box-sizing:border-box}
 .histogram-bars{position:relative}.histogram-mean-line{position:absolute;z-index:4;top:0;bottom:0;border-left:2px dashed #171717;pointer-events:none}
+
+.survey-heading{display:flex;align-items:baseline;gap:8px;min-width:0}.survey-heading strong{min-width:0}.survey-last-vote{flex:0 0 auto;font-size:11px;color:#929893;white-space:nowrap}@media(max-width:600px){.survey-heading{flex-wrap:wrap;gap:2px 8px}.survey-last-vote{font-size:10px}}
