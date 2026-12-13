@@ -72,7 +72,7 @@
     });
   }
 
-  const columns = ['Session', 'Lancée le', 'N° question', 'Question', 'Type', 'Réponse', 'Valeur', 'Participant', 'Envoyée le'];
+  const columns = ['Session', 'Session lancée le', 'N° question', 'Question', 'Type', 'Réponse', 'Valeur', 'Participant', 'Réponse envoyée le'];
 
   function cell(value) {
     const text = typeof value === 'number' ? frNumber(value) : String(value ?? '');
