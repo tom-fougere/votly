@@ -7,8 +7,8 @@
 body{background:var(--bg);color:var(--ink)}
 .topbar{background:rgba(255,255,255,.84);border-bottom-color:var(--line)}
 .brand{gap:8px;font-weight:650;letter-spacing:-1px}
-/* Logo : trois cercles colorés de même taille ; l'anneau entoure le cercle bleu avec un espace égal à son épaisseur. Pixels entiers, sans translate, pour rester net à tous les zooms. */
-.brand-mark{--mark-dot:10px;--mark-stroke:2px;--mark-ring:calc(var(--mark-dot) + 4 * var(--mark-stroke));--mark-gap:3px;display:flex;flex:none;align-items:center;gap:var(--mark-gap);height:var(--mark-ring);margin-right:2px}
+/* Logo : trois cercles colorés de même taille ; le même espace sépare l'anneau du cercle bleu et des cercles rouge et vert. Pixels entiers, sans translate, pour rester net à tous les zooms. */
+.brand-mark{--mark-dot:10px;--mark-stroke:2px;--mark-space:3px;--mark-ring:calc(var(--mark-dot) + 2 * var(--mark-stroke) + 2 * var(--mark-space));display:flex;flex:none;align-items:center;gap:var(--mark-space);height:var(--mark-ring);margin-right:2px}
 .brand-mark i{display:block;flex:none;width:var(--mark-dot);height:var(--mark-dot);border-radius:50%;background:var(--accent-red)}
 .brand-mark i:nth-child(2){display:grid;place-items:center;width:var(--mark-ring);height:var(--mark-ring);background:transparent;border:var(--mark-stroke) solid var(--ink)}
 .brand-mark i:nth-child(2)::after{content:'';width:var(--mark-dot);height:var(--mark-dot);border-radius:50%;background:var(--accent-blue)}
