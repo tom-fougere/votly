@@ -2,12 +2,17 @@ const titleField=document.getElementById('surveyTitle');
 let homeToastTimer;
 function showHomeError(message){const toast=document.getElementById('homeToast');document.getElementById('homeToastText').textContent=message;toast.classList.add('show');clearTimeout(homeToastTimer);homeToastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
 document.getElementById('startForm').addEventListener('submit',event=>{event.preventDefault();const title=titleField.value.trim();if(!title){showHomeError('Saisissez un nom pour créer votre sondage.');titleField.focus();return}const survey={id:VotlySurveys.makeId(),title,questions:[],askName:false,advanceMode:'manual',delaySeconds:30,results:[]};VotlyStorage.set('votlyDraft',JSON.stringify(survey));location.href=`sondage.html?survey=${encodeURIComponent(survey.id)}`});
-document.getElementById('createDemoSurvey').addEventListener('click',()=>{const survey={id:VotlySurveys.makeId(),title:'Sondage de démonstration',askName:false,advanceMode:'manual',fakeVotesEnabled:true,results:[],questions:[
+const demoButton=document.getElementById('createDemoSurvey');
+// Le bouton du sondage de test n'est visible que sur l'URL cachée /test.
+demoButton.hidden=location.pathname.replace(/\/+$/,'')!=='/test';
+demoButton.addEventListener('click',()=>{const survey={id:VotlySurveys.makeId(),title:'Sondage de démonstration',askName:false,advanceMode:'manual',fakeVotesEnabled:true,results:[],questions:[
   {text:'Quel format préférez-vous ?',type:'unique',choices:['Atelier','Conférence','Table ronde']},
   {text:'Quels sujets vous intéressent ?',type:'multiple',choices:['Design','Technologie','Accessibilité','Écologie']},
   {text:'À quel point recommanderiez-vous cet événement ?',type:'slider',min:0,max:10},
   {text:'Classez ces priorités',type:'ranking',choices:['Clarté','Interaction','Durée','Pratique']},
   {text:'Quel est votre niveau de satisfaction ?',type:'scale',scaleStyle:'likert'},
+  {text:'Comment jugez-vous l’organisation ?',type:'scale',scaleStyle:'likert5'},
+  {text:'Quelle note donnez-vous aux intervenants ?',type:'scale',scaleStyle:'stars'},
   {text:'Placez votre avis sur les deux axes',type:'graph2d',xLabel:'Intérêt',yLabel:'Difficulté',xLow:'Faible',xHigh:'Fort',yLow:'Simple',yHigh:'Complexe'}
 ]};VotlySurveys.save(survey);VotlyStorage.set('votlyDraft',JSON.stringify(survey));location.href=`sondage.html?survey=${encodeURIComponent(survey.id)}`});
 const list=document.getElementById('surveyList');

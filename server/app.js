@@ -27,6 +27,11 @@ function saveSessions() {
 
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, '..', 'public')));
+// Page d'accueil avec le bouton « sondage de test complet » visible.
+app.get('/test', (request, response) => {
+  if (request.path !== '/test') return response.redirect(301, '/test');
+  response.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
+});
 app.get('/api/network-address', (_request, response) => {
   const addresses = Object.values(os.networkInterfaces()).flat().filter(address =>
     address && address.family === 'IPv4' && !address.internal && !address.address.startsWith('169.254.')
