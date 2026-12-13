@@ -16,6 +16,16 @@ demoButton.addEventListener('click',()=>{const survey={id:VotlySurveys.makeId(),
   {text:'Placez votre avis sur les deux axes',type:'graph2d',xLabel:'Intérêt',yLabel:'Difficulté',xLow:'Faible',xHigh:'Fort',yLow:'Simple',yHigh:'Complexe'}
 ]};VotlySurveys.save(survey);VotlyStorage.set('votlyDraft',JSON.stringify(survey));location.href=`sondage.html?survey=${encodeURIComponent(survey.id)}`});
 const list=document.getElementById('surveyList');
+// Date du dernier vote enregistré dans les sessions terminées du sondage (null si aucun vote).
+function lastVoteAt(survey){
+  let latest=0;
+  for(const result of Array.isArray(survey.results)?survey.results:[]){
+    for(const vote of Array.isArray(result?.votes)?result.votes:[])latest=Math.max(latest,Number(vote?.at)||0);
+  }
+  return latest||null;
+}
+// Format court : 12/12/2026 18:30. Rien n'est affiché si le sondage n'a encore reçu aucun vote.
+function lastVoteLabel(survey){const at=lastVoteAt(survey);if(!at)return'';const date=new Date(at);const pad=value=>String(value).padStart(2,'0');return`${pad(date.getDate())}/${pad(date.getMonth()+1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`}
 function render(){
   const surveys=VotlySurveys.all();list.innerHTML='';
   if(!surveys.length){list.innerHTML='<div class="empty-state">Vos sondages apparaîtront ici.</div>';return}
@@ -25,7 +35,7 @@ function render(){
     const name=document.createElement('span');name.className='survey-name';
     const title=document.createElement('strong');title.textContent=survey.title;
     const questionCount=survey.questions?.length||0;const sessionCount=Array.isArray(survey.results)?survey.results.length:0;
-    const small=document.createElement('small');small.textContent=`${questionCount} question${questionCount===1?'':'s'} · ${sessionCount} session${sessionCount===1?' terminée':'s terminées'}`;name.append(title,small);
+    const small=document.createElement('small');small.textContent=`${questionCount} question${questionCount===1?'':'s'} · ${sessionCount} session${sessionCount===1?' terminée':'s terminées'}`;const heading=document.createElement('span');heading.className='survey-heading';const lastVote=document.createElement('span');lastVote.className='survey-last-vote';lastVote.textContent=lastVoteLabel(survey);heading.append(title);if(lastVote.textContent)heading.append(lastVote);name.append(heading,small);
     const edit=document.createElement('a');edit.className='primary-button survey-open-button';edit.href=`sondage.html?survey=${encodeURIComponent(survey.id)}`;edit.textContent='Ouvrir';
     const actions=document.createElement('div');actions.className='survey-item-actions';actions.append(edit);
     const remove=document.createElement('button');remove.type='button';remove.className='survey-delete-button';remove.setAttribute('aria-label',`Supprimer le sondage ${survey.title}`);remove.title='Supprimer le sondage';remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>';
