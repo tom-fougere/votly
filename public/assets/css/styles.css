@@ -7,10 +7,11 @@
 body{background:var(--bg);color:var(--ink)}
 .topbar{background:rgba(255,255,255,.84);border-bottom-color:var(--line)}
 .brand{gap:8px;font-weight:650;letter-spacing:-1px}
-.brand-mark{width:42px;height:20px;display:flex;align-items:center;justify-content:center;gap:3px;margin-right:2px}
-.brand-mark i{display:block;position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent-red)}
-.brand-mark i:nth-child(2){width:16px;height:16px;background:transparent;border:2px solid var(--ink)}
-.brand-mark i:nth-child(2)::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent-blue)}
+/* Logo : trois cercles en pixels entiers (point, anneau avec cœur, point), sans translate pour rester net à tous les zooms. */
+.brand-mark{--mark-dot:10px;--mark-ring:16px;--mark-stroke:2px;--mark-core:8px;--mark-gap:3px;display:flex;flex:none;align-items:center;gap:var(--mark-gap);height:var(--mark-ring);margin-right:2px}
+.brand-mark i{display:block;flex:none;width:var(--mark-dot);height:var(--mark-dot);border-radius:50%;background:var(--accent-red)}
+.brand-mark i:nth-child(2){display:grid;place-items:center;width:var(--mark-ring);height:var(--mark-ring);background:transparent;border:var(--mark-stroke) solid var(--ink)}
+.brand-mark i:nth-child(2)::after{content:'';width:var(--mark-core);height:var(--mark-core);border-radius:50%;background:var(--accent-blue)}
 .brand-mark i:nth-child(3){background:var(--accent-green)}
 .top-note{border-left-color:var(--line)}
 .eyebrow,.modal-eyebrow{color:#aa625f}
