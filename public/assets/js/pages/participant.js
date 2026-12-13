@@ -11,7 +11,7 @@ let busy = false;
 const deviceKey = 'pulsioDeviceId';
 let deviceId = VotlyStorage.get(deviceKey, 'pulseDeviceId');
 if (!deviceId) {
-  deviceId = crypto.randomUUID();
+  deviceId = votlyRandomId();
   VotlyStorage.set(deviceKey, deviceId);
 }
 const nameKey = `pulsioName:${sessionId}`;
