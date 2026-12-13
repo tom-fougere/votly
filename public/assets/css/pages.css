@@ -345,3 +345,5 @@
 .scatter-chart{width:calc(100% - 40px);height:auto;aspect-ratio:1/1;box-sizing:border-box}
 .histogram-bars{position:relative}.histogram-mean-line{position:absolute;z-index:4;top:0;bottom:0;border-left:2px dashed #171717;pointer-events:none}
 .ranking-tile{-webkit-touch-callout:none;-webkit-user-select:none}.ranking-tile.is-dragging{position:relative;z-index:2;transform:scale(1.02);opacity:1;box-shadow:0 10px 24px #1c271330}.ranking-tiles.is-sorting{cursor:grabbing}
+
+.survey-heading{display:flex;align-items:baseline;gap:8px;min-width:0}.survey-heading strong{min-width:0}.survey-last-vote{flex:0 0 auto;font-size:11px;color:#929893;white-space:nowrap}@media(max-width:600px){.survey-heading{flex-wrap:wrap;gap:2px 8px}.survey-last-vote{font-size:10px}}
