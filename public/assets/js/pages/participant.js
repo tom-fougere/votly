@@ -192,6 +192,8 @@ function renderRanking(form, q) {
   form.append(el('p', 'answer-help', 'Glissez les cartes ou utilisez les flèches. En haut : votre premier choix.'));
   const list = el('div', 'ranking-tiles');
   list.setAttribute('role', 'list');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layoutTop = element => list.getBoundingClientRect().top + list.clientTop + element.offsetTop;
   const refreshOrder = () => {
     [...list.children].forEach((tile, i) => {
       tile.querySelector('.ranking-tile-number').textContent = String(i + 1);
@@ -199,19 +201,97 @@ function renderRanking(form, q) {
       tile.querySelector('.ranking-move-down').disabled = i === list.children.length - 1;
     });
   };
+  // Anime le déplacement des autres tuiles (technique FLIP).
+  const animateReorder = (change, skip) => {
+    const visualTops = new Map([...list.children].map(element => [element, element.getBoundingClientRect().top]));
+    change();
+    if (reduceMotion) return;
+    [...list.children].forEach(element => {
+      if (element === skip) return;
+      const delta = visualTops.get(element) - layoutTop(element);
+      if (Math.abs(delta) < 1) return;
+      element.style.transition = 'none';
+      element.style.transform = `translateY(${delta}px)`;
+      element.offsetHeight;
+      element.style.transition = 'transform .18s ease';
+      element.style.transform = '';
+    });
+  };
   const moveTile = (tile, direction) => {
     const sibling = direction < 0 ? tile.previousElementSibling : tile.nextElementSibling;
     if (!sibling) return;
-    list.insertBefore(tile, direction < 0 ? sibling : sibling.nextSibling);
+    animateReorder(() => list.insertBefore(tile, direction < 0 ? sibling : sibling.nextSibling));
     refreshOrder();
   };
-  const placeAt = (tile, clientY) => {
-    const target = [...list.children].find(item => item !== tile && clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
-    list.insertBefore(tile, target || null);
+  const placeTile = (tile, y) => {
+    const others = [...list.children].filter(other => other !== tile);
+    const before = others.find(other => y < layoutTop(other) + other.offsetHeight / 2) || null;
+    if (tile.nextElementSibling === before && before !== null) return;
+    if (before === null && list.lastElementChild === tile) return;
+    animateReorder(() => list.insertBefore(tile, before), tile);
+    refreshOrder();
+  };
+  let dragActive = false;
+  let pendingRelease = null;
+  const startDrag = (tile, event) => {
+    if (event.button > 0 || event.target.closest('.ranking-move-button') || dragActive) return;
+    event.preventDefault();
+    if (pendingRelease) pendingRelease();
+    dragActive = true;
+    const pointerId = event.pointerId;
+    let lastY = event.clientY;
+    let frame = 0;
+    const grabOffset = event.clientY - tile.getBoundingClientRect().top;
+    tile.classList.add('is-dragging');
+    list.classList.add('is-sorting');
+    const follow = () => {
+      tile.style.transition = 'none';
+      tile.style.transform = `translateY(${lastY - grabOffset - layoutTop(tile)}px) scale(1.03)`;
+    };
+    follow();
+    const autoScroll = () => {
+      const edge = 70;
+      const speed = lastY < edge ? -(edge - lastY) / 5 : lastY > innerHeight - edge ? (lastY - innerHeight + edge) / 5 : 0;
+      if (speed) { scrollBy(0, speed); placeTile(tile, lastY); follow(); }
+      frame = requestAnimationFrame(autoScroll);
+    };
+    const move = moveEvent => {
+      if (moveEvent.pointerId !== pointerId) return;
+      moveEvent.preventDefault();
+      lastY = moveEvent.clientY;
+      placeTile(tile, lastY);
+      follow();
+    };
+    const end = endEvent => {
+      if (endEvent.pointerId !== pointerId) return;
+      cancelAnimationFrame(frame);
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', end);
+      document.removeEventListener('pointercancel', end);
+      list.classList.remove('is-sorting');
+      refreshOrder();
+      dragActive = false;
+      let timer = 0;
+      const release = () => {
+        clearTimeout(timer);
+        pendingRelease = null;
+        tile.classList.remove('is-dragging');
+        tile.style.transition = '';
+        tile.style.transform = '';
+      };
+      if (reduceMotion) { release(); return; }
+      pendingRelease = release;
+      tile.style.transition = 'transform .18s ease';
+      tile.style.transform = '';
+      timer = setTimeout(release, 180);
+    };
+    document.addEventListener('pointermove', move, { passive: false });
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+    frame = requestAnimationFrame(autoScroll);
   };
   q.choices.forEach((choice, index) => {
     const tile = el('div', 'ranking-tile');
-    tile.draggable = true;
     tile.tabIndex = 0;
     tile.setAttribute('role', 'listitem');
     tile.dataset.value = choice;
@@ -224,25 +304,8 @@ function renderRanking(form, q) {
     down.setAttribute('aria-label', `Descendre ${choice}`);
     up.addEventListener('click', event => { event.stopPropagation(); moveTile(tile, -1); });
     down.addEventListener('click', event => { event.stopPropagation(); moveTile(tile, 1); });
-    tile.addEventListener('dragstart', event => {
-      tile.classList.add('is-dragging');
-      event.dataTransfer.effectAllowed = 'move';
-      event.dataTransfer.setData('text/plain', choice);
-    });
-    tile.addEventListener('dragend', () => { tile.classList.remove('is-dragging'); refreshOrder(); });
-    tile.addEventListener('pointerdown', event => {
-      if (event.pointerType === 'mouse' || event.target.closest('.ranking-move-button')) return;
-      event.preventDefault();
-      tile.setPointerCapture(event.pointerId);
-      tile.classList.add('is-dragging');
-    });
-    tile.addEventListener('pointermove', event => {
-      if (!tile.classList.contains('is-dragging') || event.pointerType === 'mouse') return;
-      placeAt(tile, event.clientY);
-    });
-    const drop = () => { tile.classList.remove('is-dragging'); refreshOrder(); };
-    tile.addEventListener('pointerup', drop);
-    tile.addEventListener('pointercancel', drop);
+    tile.addEventListener('pointerdown', event => startDrag(tile, event));
+    tile.addEventListener('contextmenu', event => { if (tile.classList.contains('is-dragging')) event.preventDefault(); });
     tile.addEventListener('keydown', event => {
       if (event.target !== tile) return;
       if (event.key === 'ArrowUp') { event.preventDefault(); moveTile(tile, -1); }
@@ -250,13 +313,6 @@ function renderRanking(form, q) {
     });
     list.append(tile);
   });
-  list.addEventListener('dragover', event => {
-    const dragged = list.querySelector('.is-dragging');
-    if (!dragged) return;
-    event.preventDefault();
-    placeAt(dragged, event.clientY);
-  });
-  list.addEventListener('drop', event => event.preventDefault());
   refreshOrder();
   form.append(list);
 }
