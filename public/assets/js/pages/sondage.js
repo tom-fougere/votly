@@ -69,7 +69,11 @@ function renderQuestions(){
   if(!poll.questions.length)list.innerHTML='<div class="empty-questions">Ajoutez votre première question pour commencer.</div>';
 }
 
-document.getElementById('pageTitle').textContent=poll.title||'Préparez votre sondage';
+const titleInput=document.getElementById('pageTitle');
+titleInput.value=poll.title||'';
+titleInput.addEventListener('input',()=>{const title=titleInput.value.trim();if(!title)return;poll.title=title;saveDraft()});
+titleInput.addEventListener('change',()=>{const title=titleInput.value.trim();if(!title){titleInput.value=poll.title||'';toast('Le nom du sondage ne peut pas être vide.');return}titleInput.value=title});
+titleInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();titleInput.blur()}});
 document.getElementById('askName').checked=poll.askName;
 document.getElementById('askName').addEventListener('change',event=>{poll.askName=event.target.checked;saveDraft()});
 document.getElementById('fakeVotesEnabled').checked=poll.fakeVotesEnabled;
