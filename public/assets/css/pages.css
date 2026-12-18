@@ -473,3 +473,11 @@ body:has(.participant-page){--page-max:560px;--page-pad:14px}
 .page-wrap.survey-page .add-question,.page-wrap.survey-page .add-choice,.page-wrap.survey-page .cancel-button,.page-wrap.survey-page .survey-export-button{font-size:14px}
 .page-wrap.survey-page .choice-bullet{font-size:11px}
 .survey-heading{display:flex;align-items:baseline;gap:8px;min-width:0}.survey-heading strong{min-width:0}.survey-last-vote{flex:0 0 auto;font-size:11px;color:#929893;white-space:nowrap}@media(max-width:600px){.survey-heading{flex-wrap:wrap;gap:2px 8px}.survey-last-vote{font-size:10px}}
+
+/* Commandes de l’animateur dans la colonne de droite, toujours à portée de main */
+.presentation-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.presentation-side .stage-controls{position:sticky;top:16px;z-index:2;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:10px}
+.presentation-side .stage-controls .stage-next,.presentation-side .stage-controls .fake-votes-button{width:100%;min-width:0;margin:0;align-self:stretch}
+.presentation-side .stage-controls .stage-next[hidden],.presentation-side .stage-controls .fake-votes-button[hidden]{display:none}
+.presentation-side .join-card{flex:1 1 auto}
+@media(max-width:720px){.presentation-side{display:contents}.presentation-side .join-card{order:-2}.presentation-side .stage-controls{order:-1;position:static}}
